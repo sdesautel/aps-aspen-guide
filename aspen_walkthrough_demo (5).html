@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attleboro Public Schools — Aspen Annual Student Information Update</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --aspen-navy: #0f294a;
+      --aspen-blue: #164e87;
+      --aspen-accent: #1d6fb8;
+      --aspen-sky: #e8f1fa;
+      --aspen-green: #15803d;
+      --caption-bg: #facc15;
+      --caption-text: #0f172a;
+      --phone-width: 400px;
+      --phone-height: 775px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #0b1e38 0%, #163761 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 10px 28px;
+      top: 0 !important;
+    }
+
+    .goog-te-banner-frame.skiptranslate,
+    iframe.skiptranslate {
+      display: none !important;
+    }
+
+    .header-bar {
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .header-bar h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .header-bar p {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: var(--phone-width);
+      height: var(--phone-height);
+      background: #ffffff;
+      border-radius: 36px;
+      border: 9px solid #091322;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      color: #0f172a;
+    }
+
+    .status-bar {
+      background: #0f294a;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 8px 18px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .notch {
+      width: 92px;
+      height: 15px;
+      background: #091322;
+      border-radius: 999px;
+    }
+
+    .phone-lang-dock {
+      background: #0f294a;
+      padding: 8px 12px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-dock-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #facc15;
+      white-space: nowrap;
+    }
+
+    #google_translate_element {
+      display: inline-block;
+    }
+
+    #google_translate_element .goog-te-gadget {
+      font-family: inherit !important;
+      font-size: 0 !important;
+      color: transparent !important;
+    }
+
+    #google_translate_element .goog-te-gadget span {
+      display: none !important;
+    }
+
+    #google_translate_element select.goog-te-combo {
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #facc15;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+      max-width: 210px;
+    }
+
+    .browser-bar {
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-bottom: 1px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: #334155;
+      flex-shrink: 0;
+    }
+
+    .url-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 3px 8px;
+      flex: 1;
+      margin: 0 8px;
+      text-align: center;
+      font-weight: 600;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .screen-viewport {
+      flex: 1;
+      overflow-y: auto;
+      background: #f8fafc;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-slide {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .step-slide.active {
+      display: flex;
+    }
+
+    .caption-slide {
+      display: none;
+    }
+
+    .caption-slide.active {
+      display: block;
+    }
+
+    /* Login screen */
+    .login-bg {
+      flex: 1;
+      background: linear-gradient(180deg, #b8d4ee 0%, #7da7cf 45%, #24476e 45.5%, #122842 100%);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px 14px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+      position: relative;
+    }
+
+    .aspen-lang-select {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: #fff;
+      float: right;
+      margin-bottom: 6px;
+    }
+
+    .aspen-brand {
+      clear: both;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .aspen-logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0f294a;
+      letter-spacing: -0.02em;
+    }
+
+    .aspen-logo span {
+      color: #ea580c;
+    }
+
+    .district-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 3px;
+    }
+
+    .input-mock {
+      width: 100%;
+      background: #e8f0fe;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      color: #0f172a;
+      margin-bottom: 9px;
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: #164e87;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-blue-square {
+      background: #164e87;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    /* Mobile Portal Header & Bottom Hamburger Bar */
+    .portal-header {
+      background: #0f294a;
+      color: #fff;
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .portal-body {
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-bottom-bar {
+      background: #0f294a;
+      color: #fff;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      margin-top: auto;
+    }
+
+    .hamburger-btn {
+      background: #1e3a5f;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      color: #fff;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .drawer-menu {
+      background: #1e3a5f;
+      color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+
+    .drawer-item {
+      padding: 9px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-item.selected {
+      background: #eff6ff;
+      color: #0f294a;
+      font-weight: 800;
+    }
+
+    .widget-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .widget-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0f294a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 5px;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .highlight-ring {
+      position: relative;
+      box-shadow: 0 0 0 3px #facc15, 0 0 0 6px rgba(250, 204, 21, 0.45);
+      animation: pulseRing 1.5s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 2px #facc15, 0 0 0 4px rgba(250, 204, 21, 0.6); }
+      70% { box-shadow: 0 0 0 4px #facc15, 0 0 0 10px rgba(250, 204, 21, 0); }
+      100% { box-shadow: 0 0 0 2px #facc15, 0 0 0 4px rgba(250, 204, 21, 0); }
+    }
+
+    /* Non-overlapping pointing hand indicator placed NEXT to target elements */
+    .hand-point-left {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.45rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+      animation: nudgeLeft 0.9s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .hand-point-right {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.45rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+      animation: nudgeRight 0.9s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .hand-point-up {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.45rem;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+      animation: nudgeUp 0.9s ease-in-out infinite;
+      user-select: none;
+    }
+
+    @keyframes nudgeLeft {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-6px); }
+    }
+
+    @keyframes nudgeRight {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(6px); }
+    }
+
+    @keyframes nudgeUp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .action-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-tabs-bar {
+      display: flex;
+      gap: 4px;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+    }
+
+    .form-tab {
+      font-size: 0.66rem;
+      padding: 3px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #475569;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .form-tab.done {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .form-tab.current {
+      background: #164e87;
+      color: #ffffff;
+    }
+
+    .contact-pill {
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #0f294a;
+      background: #f8fafc;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .select-mock {
+      background: #fff;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #164e87;
+      margin-top: 4px;
+      display: inline-block;
+    }
+
+    .sig-box {
+      background: #fef9c3;
+      border: 1.5px solid #eab308;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 6px 0;
+    }
+
+    /* High-Contrast Bottom Yellow Caption Banner */
+    .caption-box {
+      background: var(--caption-bg);
+      color: var(--caption-text);
+      padding: 13px 15px;
+      border-top: 3px solid #eab308;
+      flex-shrink: 0;
+    }
+
+    .caption-step-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      color: #422006;
+    }
+
+    .caption-text {
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #0f172a;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: rgba(15, 23, 42, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 9px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #0f172a;
+      transition: width 0.3s ease;
+    }
+
+    /* Playback Controls Below Phone */
+    .controls-bar {
+      max-width: var(--phone-width);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      flex: 1;
+      transition: background 0.15s;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .ctrl-btn.primary {
+      background: #facc15;
+      color: #0f172a;
+      border-color: #facc15;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-bar">
+    <h1>Attleboro Public Schools — Annual Student Information Update</h1>
+    <p>Choose your language below to watch the step-by-step mobile guide</p>
+  </div>
+
+  <div class="phone-frame" id="phoneFrame">
+    <div class="status-bar notranslate">
+      <span>9:41</span>
+      <div class="notch"></div>
+      <span>5G 100%</span>
+    </div>
+
+    <div class="phone-lang-dock">
+      <span class="lang-dock-label">🌐 Language:</span>
+      <div id="google_translate_element"></div>
+    </div>
+
+    <div class="browser-bar notranslate">
+      <span>🔒</span>
+      <div class="url-pill">ma-attleboro.myfollett.com/aspen</div>
+      <span>↻</span>
+    </div>
+
+    <div class="screen-viewport">
+      <!-- STEP 1: Login & Language -->
+      <div class="step-slide active" data-step="0">
+        <div class="login-bg">
+          <div class="login-card">
+            <div class="aspen-lang-select">🌐 US English ▾</div>
+            <div class="aspen-brand">
+              <div class="aspen-logo notranslate"><span>❖</span> Follett Aspen</div>
+              <div class="district-name">Attleboro Public Schools</div>
+            </div>
+            <label class="field-label">Login ID</label>
+            <div class="input-mock notranslate">parent.family@email.com</div>
+            <label class="field-label">Password</label>
+            <div class="input-mock notranslate">••••••••••••</div>
+            <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+              <div class="action-inline">
+                <button class="btn-primary highlight-ring">Log In</button>
+                <span class="hand-point-left notranslate" aria-hidden="true">👈</span>
+              </div>
+              <span style="font-size:0.72rem; color:#1d6fb8; text-decoration:underline;">Trouble logging in?</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Tap Hamburger Menu in Lower-Right -->
+      <div class="step-slide" data-step="1">
+        <div class="portal-header">
+          <span>Home Page</span>
+          <span>PARENT VIEW</span>
+        </div>
+        <div class="portal-body">
+          <div class="widget-card">
+            <div class="widget-title"><span>📢 Announcements</span></div>
+            <p style="font-size:0.74rem; color:#334155; line-height:1.4;">
+              Welcome to the Attleboro Public Schools Aspen Parent Portal. On a mobile device, tap the <strong>hamburger icon (☰)</strong> in the lower-right corner to open the menu.
+            </p>
+          </div>
+        </div>
+        <div class="mobile-bottom-bar">
+          <span>Attleboro Public Schools</span>
+          <div class="action-inline">
+            <span class="hand-point-right notranslate" aria-hidden="true">👉</span>
+            <div class="hamburger-btn highlight-ring">☰</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Tap "Forms" in Menu -->
+      <div class="step-slide" data-step="2">
+        <div class="portal-header">
+          <span>❖ Follett Aspen</span>
+          <span>Menu</span>
+        </div>
+        <div class="portal-body">
+          <div class="drawer-menu">
+            <div class="drawer-item"><span>Home</span><span>›</span></div>
+            <div class="drawer-item"><span>Family</span><span>›</span></div>
+            <div class="drawer-item"><span>My To Do Tasks</span><span>›</span></div>
+            <div class="drawer-item"><span>Attendance</span><span>›</span></div>
+            <div class="drawer-item"><span>Classes</span><span>›</span></div>
+            <div class="drawer-item selected highlight-ring">
+              <span>📋 Forms</span>
+              <span class="action-inline">
+                <span class="hand-point-left notranslate" aria-hidden="true">👈</span>
+                <span>›</span>
+              </span>
+            </div>
+            <div class="drawer-item"><span>New Student Registration</span><span>›</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Tap "New" on Annual Student Information Update -->
+      <div class="step-slide" data-step="3">
+        <div class="portal-header">
+          <span>❖ Follett Aspen — Forms</span>
+          <span>WMS</span>
+        </div>
+        <div class="portal-body">
+          <div class="widget-card">
+            <div style="font-size:0.78rem; font-weight:800; color:#0f294a; margin-bottom:8px;">
+              Student: <span style="border:1px solid #94a3b8; padding:2px 8px; border-radius:4px; background:#f8fafc;">Student Name ▾</span>
+            </div>
+            <div style="font-size:0.84rem; font-weight:800; color:#1e3a8a; margin-bottom:4px;">
+              Annual Student Information Update
+            </div>
+            <div style="font-size:0.72rem; color:#475569; margin-bottom:10px;">
+              Status: <strong>Not Started</strong>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <div class="action-inline">
+                <span class="btn-blue-square highlight-ring">New</span>
+                <span class="hand-point-left notranslate" aria-hidden="true">👈</span>
+              </div>
+              <span style="border:1px solid #cbd5e1; border-radius:6px; padding:7px 14px; font-size:0.8rem; color:#64748b;">Previous</span>
+            </div>
+            <p style="font-size:0.71rem; color:#475569; margin-top:10px; background:#f1f5f9; padding:7px; border-radius:6px;">
+              <strong>Note:</strong> If you have multiple students, complete the form for each student using the arrow next to their name.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5: STUDENT TAB -->
+      <div class="step-slide" data-step="4">
+        <div class="portal-header">
+          <span>Annual Student Information Update</span>
+          <span>1/4</span>
+        </div>
+        <div class="portal-body">
+          <div class="form-tabs-bar">
+            <span class="form-tab current">STUDENT</span>
+            <span class="form-tab">FAMILY/CONTACTS</span>
+            <span class="form-tab">ADDITIONAL INFO</span>
+            <span class="form-tab">SUBMIT</span>
+          </div>
+          <div class="widget-card highlight-ring">
+            <div class="widget-title">
+              <span>👤 Student & Address Information</span>
+              <span class="hand-point-left notranslate" aria-hidden="true">👈</span>
+            </div>
+            <label class="field-label">Nickname / Preferred Name & Grade 7–12 Mobile</label>
+            <div class="input-mock" style="background:#f8fafc;">Verify details & add optional cell phone</div>
+            <label class="field-label">Physical & Mailing Address</label>
+            <div class="input-mock" style="background:#f8fafc;">77 Park Street, Attleboro, MA</div>
+            <label class="field-label">Address Notes (If address changed)</label>
+            <div class="input-mock" style="background:#fef9c3; border-color:#eab308;">Type new address here (proof of residency required)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6: FAMILY/CONTACTS TAB -->
+      <div class="step-slide" data-step="5">
+        <div class="portal-header">
+          <span>Annual Student Information Update</span>
+          <span>2/4</span>
+        </div>
+        <div class="portal-body">
+          <div class="form-tabs-bar">
+            <span class="form-tab done">✓ STUDENT</span>
+            <span class="form-tab current">FAMILY/CONTACTS</span>
+            <span class="form-tab">ADDITIONAL INFO</span>
+            <span class="form-tab">SUBMIT</span>
+          </div>
+          <div class="widget-card highlight-ring">
+            <div class="widget-title"><span>👨‍👩‍👧 Parent/Guardian & Emergency Contacts</span></div>
+            <p style="font-size:0.71rem; color:#334155; margin-bottom:7px;">
+              Tap <strong>+</strong> next to <strong>each contact</strong> to verify details and answer all required questions:
+            </p>
+            <div class="contact-pill">
+              <span>⊕ Parent / Guardian 1 — Father</span>
+              <span class="hand-point-left notranslate" aria-hidden="true">👈</span>
+            </div>
+            <div class="contact-pill">
+              <span>⊕ Parent / Guardian 2 — Mother</span>
+              <span class="hand-point-left notranslate" aria-hidden="true">👈</span>
+            </div>
+            <div class="contact-pill">
+              <span>⊕ Emergency Contact — Neighbor / Relative</span>
+              <span class="hand-point-left notranslate" aria-hidden="true">👈</span>
+            </div>
+            <div style="margin-top:6px; font-size:0.71rem; color:#164e87; font-weight:700;">
+              + Tap "Add" to add any additional contacts, then tap Next.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7: ADDITIONAL INFORMATION TAB -->
+      <div class="step-slide" data-step="6">
+        <div class="portal-header">
+          <span>Annual Student Information Update</span>
+          <span>3/4</span>
+        </div>
+        <div class="portal-body">
+          <div class="form-tabs-bar">
+            <span class="form-tab done">✓ STUDENT</span>
+            <span class="form-tab done">✓ CONTACTS</span>
+            <span class="form-tab current">ADDITIONAL INFO</span>
+            <span class="form-tab">SUBMIT</span>
+          </div>
+          <div class="widget-card highlight-ring">
+            <div class="widget-title">
+              <span>📋 Consents, Handbook & Digital Policy</span>
+              <span class="hand-point-left notranslate" aria-hidden="true">👈</span>
+            </div>
+            <div style="font-size:0.72rem; margin-bottom:7px;">
+              <strong>Yearbook, Media & Directory Consent:</strong><br/>
+              <span class="select-mock">Select Yes / No (Required) ▾</span>
+            </div>
+            <div style="font-size:0.72rem; margin-bottom:7px;">
+              <strong>APS Student Handbook:</strong> I have read and reviewed it with my child.<br/>
+              <span class="select-mock">Yes (Required) ▾</span>
+            </div>
+            <div style="font-size:0.72rem;">
+              <strong>Acceptable Use of Digital Resources Policy:</strong><br/>
+              <span class="select-mock">Yes (Required) ▾</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 8: SUBMIT TAB -->
+      <div class="step-slide" data-step="7">
+        <div class="portal-header">
+          <span>Annual Student Information Update</span>
+          <span>4/4</span>
+        </div>
+        <div class="portal-body">
+          <div class="form-tabs-bar">
+            <span class="form-tab done">✓ STUDENT</span>
+            <span class="form-tab done">✓ CONTACTS</span>
+            <span class="form-tab done">✓ ADDITIONAL</span>
+            <span class="form-tab current">SUBMIT</span>
+          </div>
+          <div class="widget-card highlight-ring">
+            <div class="widget-title"><span>✍️ Electronic Signature & Submit</span></div>
+            <label class="field-label">Electronic Signature (Type your full name)</label>
+            <div class="sig-box">Parent / Guardian Full Name</div>
+            <div style="font-size:0.76rem; font-weight:700; margin:6px 0 10px; display:flex; align-items:center; gap:6px;">
+              <span style="background:#164e87; color:#fff; padding:1px 5px; border-radius:3px;">✓</span>
+              <span>I Agree (Required)</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="btn-blue-square" style="flex:1; text-align:center; padding:9px;">Submit</button>
+              <span class="hand-point-left notranslate" aria-hidden="true">👈</span>
+            </div>
+            <p style="font-size:0.69rem; color:#475569; margin-top:7px;">
+              Have another student? Tap <strong>Return to Forms</strong> and switch students at the top.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="caption-box">
+      <div class="caption-step-meta">
+        <span>STEP <span id="stepNum">1</span> OF 8</span>
+        <span id="statusTag">AUTO-PLAYING</span>
+      </div>
+      <div class="caption-text">
+        <div class="caption-slide active" data-step="0">1. Log into your Aspen parent account (choose your language at top right if needed).</div>
+        <div class="caption-slide" data-step="1">2. Tap the "hamburger" menu icon (☰) in the lower-right corner of your screen.</div>
+        <div class="caption-slide" data-step="2">3. Tap "Forms" in the menu list.</div>
+        <div class="caption-slide" data-step="3">4. Tap "New" next to Annual Student Information Update to start the form.</div>
+        <div class="caption-slide" data-step="4">5. STUDENT TAB: Verify student info, add Grade 7–12 cell or address notes, and tap Next.</div>
+        <div class="caption-slide" data-step="5">6. FAMILY/CONTACTS TAB: Tap "+" on EVERY contact to answer required questions, then tap Next.</div>
+        <div class="caption-slide" data-step="6">7. ADDITIONAL INFO TAB: Select photo/directory consents and affirm the Handbook &amp; Digital Policy.</div>
+        <div class="caption-slide" data-step="7">8. SUBMIT TAB: Type your name in Electronic Signature, check "I Agree", and tap Submit!</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 12.5%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-bar">
+    <button class="ctrl-btn" id="prevBtn">◀ Prev</button>
+    <button class="ctrl-btn primary" id="playPauseBtn">❚❚ Pause</button>
+    <button class="ctrl-btn" id="nextBtn">Next ▶</button>
+  </div>
+
+  <script>
+    const TOTAL_STEPS = 8;
+    let currentStep = 0;
+    let isPlaying = true;
+    let timer = null;
+
+    const stepSlides = document.querySelectorAll('.step-slide');
+    const captionSlides = document.querySelectorAll('.caption-slide');
+    const stepNumEl = document.getElementById('stepNum');
+    const statusTagEl = document.getElementById('statusTag');
+    const progressFill = document.getElementById('progressFill');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function showStep(idx) {
+      currentStep = idx;
+      stepSlides.forEach((el, i) => el.classList.toggle('active', i === idx));
+      captionSlides.forEach((el, i) => el.classList.toggle('active', i === idx));
+      stepNumEl.textContent = idx + 1;
+      progressFill.style.width = `${((idx + 1) / TOTAL_STEPS) * 100}%`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      timer = setInterval(() => {
+        showStep((currentStep + 1) % TOTAL_STEPS);
+      }, 4500);
+    }
+
+    function stopTimer() {
+      if (timer) clearInterval(timer);
+    }
+
+    playPauseBtn.onclick = () => {
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        startTimer();
+        playPauseBtn.textContent = '❚❚ Pause';
+        statusTagEl.textContent = 'AUTO-PLAYING';
+      } else {
+        stopTimer();
+        playPauseBtn.textContent = '▶ Play';
+        statusTagEl.textContent = 'PAUSED';
+      }
+    };
+
+    prevBtn.onclick = () => {
+      showStep((currentStep - 1 + TOTAL_STEPS) % TOTAL_STEPS);
+      if (isPlaying) startTimer();
+    };
+
+    nextBtn.onclick = () => {
+      showStep((currentStep + 1) % TOTAL_STEPS);
+      if (isPlaying) startTimer();
+    };
+
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+
+    showStep(0);
+    startTimer();
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
